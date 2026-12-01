@@ -15,7 +15,7 @@ cd PythonProjects
 
 The following sections describe every existing top-level project folder not excluded by Git's ignore rules. Some exercises are still in progress.
 
-Start with the [main help index](index.html) or the [help table of contents](MyRef/index.html) for reference material and environment setup. Individual exercises have different dependencies, Python versions, and working-directory assumptions.
+Start with the [main help index](https://canisoris.github.io/PythonProjects/) or the [help table of contents](https://canisoris.github.io/PythonProjects/MyRef/) for reference material and environment setup. Individual exercises have different dependencies, Python versions, and working-directory assumptions.
 
 ### Assignments
 
