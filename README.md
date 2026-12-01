@@ -15,7 +15,7 @@ cd PythonProjects
 
 The following sections describe every existing top-level project folder not excluded by Git's ignore rules. Some exercises are still in progress.
 
-Start with the [main help index](https://canisoris.github.io/PythonProjects/) or the [help table of contents](https://canisoris.github.io/PythonProjects/MyRef/) for reference material and environment setup. Individual exercises have different dependencies, Python versions, and working-directory assumptions.
+Start with the [help knowledge base](https://canisoris.github.io/PythonProjects/MyRef/) for reference material and environment setup. Individual exercises have different dependencies, Python versions, and working-directory assumptions.
 
 ### Assignments
 
@@ -99,8 +99,7 @@ A Tkinter application that writes a default or custom HTML page and opens it in 
 
 HTML help documents for Python fundamentals, object-oriented programming, Tkinter, SQLite, Django, and virtual environments.
 
-- [Help table of contents](MyRef/index.html): document titles and nested section links.
-- [Main knowledge base](index.html): searchable key terms and commands with related GitHub example files.
+- [Help knowledge base](MyRef/index.html): searchable key terms and commands, document titles, nested section links, and related GitHub example files.
 - Each help page includes a Terms and Commands Used section. Django.xmind is a supporting mind map.
 
 ### SqlConn
