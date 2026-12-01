@@ -12,6 +12,128 @@
  <header class="site-header"><h1>Django Architecture Reference</h1><nav class="back-to-index" aria-label="Main navigation"><a href="../index.html">&larr; Back to index</a></nav></header>
  <main class="page-content"><article class="reference-content">
 
+<section>
+ <h2 id="training-django-207-python-379">Training Setup: Python 3.7.9 and Django 2.0.7</h2>
+ <p>Use this setup for the training assignments that require <strong>Django 2.0.7</strong>. Keep the newer-version installation instructions below for separate modern projects.</p>
+ <table>
+  <thead><tr><th>Component</th><th>Training value</th></tr></thead>
+  <tbody>
+   <tr><td>Python</td><td><code>3.7.9</code></td></tr>
+   <tr><td>Django</td><td><code>2.0.7</code></td></tr>
+   <tr><td>Environment</td><td><code>TrainingVids-env</code></td></tr>
+   <tr><td>Base runtime</td><td><code>Python37-runtime\python.exe</code></td></tr>
+   <tr><td>Location</td><td><code>D:\GitHub\The-Tech-Academy\PythonProjects\PythonProjects\VirtualEnv\TrainingVids</code></td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="training-activate-and-verify">Activate and Verify Your Existing Training Environment</h3>
+ <p>The compatible environment is already set up on this computer. If another environment is active, run <code>deactivate</code> first. Then run:</p>
+ <pre><code>Set-Location 'D:\GitHub\The-Tech-Academy\PythonProjects\PythonProjects\VirtualEnv\TrainingVids'
+.\TrainingVids-env\Scripts\Activate.ps1
+
+python --version
+python -m django --version
+python -c "import sys; print(sys.executable)"</code></pre>
+ <p>Expected versions: <code>Python 3.7.9</code> and <code>2.0.7</code>. The executable should end with <code>TrainingVids-env\Scripts\python.exe</code>. The prompt should show <code>(TrainingVids-env)</code>.</p>
+ <p>Use <code>python</code> inside this environment. The unqualified <code>py</code> launcher can select a different installed interpreter; the default Python on this computer remains 3.15.2.</p>
+
+ <h3 id="training-install-or-recreate">Install or Recreate the Training Environment</h3>
+ <p>Skip this step while your existing environment works. The base runtime is installed separately in <code>TrainingVids\Python37-runtime</code>; it must remain available because the environment depends on it.</p>
+ <p>On another computer, obtain the <a href="https://www.python.org/downloads/release/python-379/" target="_blank" rel="noopener noreferrer">official Python 3.7.9 Windows x86-64 installer</a>. Use its custom installation options to include pip and install to the <code>Python37-runtime</code> folder above, without adding it to PATH or changing file associations.</p>
+ <p>From the <code>TrainingVids</code> folder, use the exact runtime path below. Run these creation commands only when <code>TrainingVids-env</code> does not already exist. To replace an incompatible environment, deactivate it, return to the parent folder, and preserve it under an unused backup name first.</p>
+ <pre><code>Set-Location 'D:\GitHub\The-Tech-Academy\PythonProjects\PythonProjects\VirtualEnv\TrainingVids'
+.\Python37-runtime\python.exe --version
+.\Python37-runtime\python.exe -m venv TrainingVids-env
+.\TrainingVids-env\Scripts\Activate.ps1
+
+python -m pip install "pip==24.0"
+python -m pip install "Django==2.0.7"
+python -m django --version
+python -m pip check</code></pre>
+ <p>The built-in <code>venv</code> module creates this environment directly from Python 3.7.9. Pinning pip to <code>24.0</code> keeps a Python 3.7-compatible pip version. Pinning Django with <code>==2.0.7</code> preserves the course version.</p>
+ <p>The earlier Python 3.15 environment is preserved in <code>TrainingVids-env-python315-backup</code>. Keep backups separate from the active environment.</p>
+
+ <h3 id="training-create-mainapp">Create the Training Project Outside the Environment</h3>
+ <p>With <code>TrainingVids-env</code> active, create <code>mainapp</code> from the <strong>parent TrainingVids folder</strong>, not from inside the environment directory. Run <code>startproject</code> only once; if <code>mainapp\manage.py</code> already exists, continue with that project.</p>
+ <pre><code>Set-Location 'D:\GitHub\The-Tech-Academy\PythonProjects\PythonProjects\VirtualEnv\TrainingVids'
+python -m django startproject mainapp
+Set-Location .\mainapp
+python manage.py migrate
+python manage.py runserver</code></pre>
+ <p>Open <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8000/</a>. Stop the server with <kbd>Ctrl+C</kbd>.</p>
+ <pre><code>TrainingVids\
+    Python37-runtime\       # Base Python 3.7.9 runtime
+    TrainingVids-env\       # Environment and installed packages
+    mainapp\                # Your project code
+        manage.py
+        mainapp\            # Django settings and URL configuration</code></pre>
+
+ <h3 id="training-daily-workflow">Return to Your Training Project Later</h3>
+ <pre><code>Set-Location 'D:\GitHub\The-Tech-Academy\PythonProjects\PythonProjects\VirtualEnv\TrainingVids'
+.\TrainingVids-env\Scripts\Activate.ps1
+Set-Location .\mainapp
+python manage.py runserver</code></pre>
+ <p>When finished, stop the server with <kbd>Ctrl+C</kbd>, then run <code>deactivate</code>. Activation does not require reinstalling Python or Django.</p>
+
+ <h3 id="training-save-dependencies">Save and Restore Training Dependencies</h3>
+ <p>From the project directory, while the training environment is active:</p>
+ <pre><code>python -m pip freeze &gt; requirements-training.txt</code></pre>
+ <p>After recreating the compatible environment, restore the packages recorded in that file:</p>
+ <pre><code>python -m pip install -r requirements-training.txt</code></pre>
+ <p>Keep the <code>Django==2.0.7</code> requirement for this course. A snapshot of the rebuilt environment is also saved as <code>TrainingVids\TrainingVids-requirements.txt</code>.</p>
+
+ <h3 id="training-version-mismatch">If You See “No Module Named distutils”</h3>
+ <p>This occurred when Django 2.0.7 was installed under Python 3.15.2. Python 3.12 removed the standard-library <code>distutils</code> module, which this old Django version imports. Check <code>python --version</code> and <code>python -m django --version</code>, then activate the compatible environment above.</p>
+ <p>Changing a virtual environment's Python version requires recreating it from the intended interpreter; editing <code>pyvenv.cfg</code> does not perform that conversion.</p>
+ <p>This legacy combination is for the course's local exercises. References: <a href="https://docs.djangoproject.com/en/2.0/faq/install/#what-python-version-can-i-use-with-django" target="_blank" rel="noopener noreferrer">Django 2.0 compatibility</a> and <a href="https://docs.python.org/3.12/library/distutils.html" target="_blank" rel="noopener noreferrer">distutils removal</a>.</p>
+</section>
+
+
+<section>
+ <h2 id="installing-django">Installing Django for Newer-Version Projects</h2>
+ <h3 id="install-django-with-pip">Install Django with pip</h3>
+ <p>Django is a Python package. To install it into the Python environment selected by the Windows launcher:</p>
+ <pre><code>py --version
+py -m pip install Django
+py -m django --version</code></pre>
+ <p>This installs into the launcher's selected Python environment. For separate project dependencies, use the named virtual environment below instead. If pip reports no compatible version, check the Python versions supported by your chosen Django release and select a compatible installed interpreter.</p>
+
+ <h3 id="install-django-inside-virtualenv">Install Django Inside a Named virtualenv (PowerShell)</h3>
+ <p>Start in a folder where you keep projects. In this example, <code>django-practice</code> holds the project and <code>django-env</code> is the environment name you choose:</p>
+ <pre><code>Set-Location 'D:\Training\Tech_Academy'
+New-Item -ItemType Directory -Path django-practice
+Set-Location .\django-practice
+
+py -m virtualenv django-env
+.\django-env\Scripts\Activate.ps1
+
+python -m pip install Django
+python -m django --version
+python -c "import sys; print(sys.executable)"</code></pre>
+ <p>The printed executable path should end with <code>django-env\Scripts\python.exe</code>. After activation, use <code>python -m pip</code> so installation targets that environment. Running <code>py -m virtualenv</code> works even when the standalone <code>virtualenv</code> command is absent from PATH.</p>
+ <p>If virtualenv is missing for the interpreter you select, install the tool first with <code>py -m pip install virtualenv</code>. To choose an installed Python explicitly, use a command such as <code>py -3.12 -m virtualenv django-env</code>. Choose the version supported by your Django release.</p>
+ <p>In Windows Command Prompt, activate with <code>django-env\Scripts\activate.bat</code>. On Linux/macOS, create with <code>python3 -m virtualenv django-env</code>, then activate with <code>source django-env/bin/activate</code>.</p>
+ <p>For naming, custom prompt labels, and activation troubleshooting, see the <a href="VirtualEnv.html#choose-an-environment-name">virtual environment guide</a>.</p>
+
+ <h3 id="create-and-run-a-django-project">Create and Run a Django Project</h3>
+ <p>With the environment active, run these commands from <code>django-practice</code>:</p>
+ <pre><code>python -m django startproject studenttracker .
+python manage.py migrate
+python manage.py runserver</code></pre>
+ <p><code>studenttracker</code> is the project package name; the final dot places <code>manage.py</code> in the current folder. Choose a valid Python identifier and avoid names such as <code>django</code> or <code>test</code>. The initial project uses SQLite by default.</p>
+ <p>Open <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8000/</a>. This development server is separate from the localhost server serving these help pages. Stop it with <kbd>Ctrl+C</kbd>.</p>
+
+ <h3 id="save-and-reuse-the-django-environment">Save Dependencies and Return Later</h3>
+ <pre><code>python -m pip freeze &gt; requirements.txt
+deactivate</code></pre>
+ <p>Next time, return to the same project folder and reactivate the existing environment:</p>
+ <pre><code>.\django-env\Scripts\Activate.ps1
+python manage.py runserver</code></pre>
+ <p>When recreating an environment, restore dependencies with <code>python -m pip install -r requirements.txt</code>. Keep the environment directory out of Git; commit your source code and requirements file.</p>
+ <p>Official references: <a href="https://docs.djangoproject.com/en/6.0/topics/install/" target="_blank" rel="noopener noreferrer">Django installation</a> and <a href="https://docs.djangoproject.com/en/6.0/intro/tutorial01/" target="_blank" rel="noopener noreferrer">first project tutorial</a>.</p>
+</section>
+
+
     <div class="container">
         
             
@@ -154,6 +276,16 @@
     </div>
 
 <section class="terms-and-commands"><h2 id="terms-and-commands-used">Terms and Commands Used</h2><p>A quick reference to the concepts and commands covered on this page.</p><h3 id="reference-key-terms">Key terms</h3><dl>
+<dt><strong>TrainingVids-env</strong></dt><dd>The dedicated course environment using Python 3.7.9 and Django 2.0.7.</dd>
+<dt><strong>Base runtime</strong></dt><dd>The separately installed Python interpreter on which a virtual environment depends.</dd>
+<dt><strong>Version pin</strong></dt><dd>An exact package requirement such as Django==2.0.7.</dd>
+
+<dt><strong>Virtual environment</strong></dt><dd>An isolated Python environment containing the packages installed for a project.</dd>
+<dt><strong>Activation</strong></dt><dd>Updating the current shell to use an environment’s Python and commands.</dd>
+<dt><strong>Project package</strong></dt><dd>The Python package containing a Django project’s settings and routing.</dd>
+<dt><strong>manage.py</strong></dt><dd>The project-specific command-line entry point for Django management tasks.</dd>
+<dt><strong>requirements.txt</strong></dt><dd>A file recording package requirements for installation in another environment.</dd>
+
 <dt><strong>Django</strong></dt><dd>A Python framework providing tools for web applications.</dd>
 <dt><strong>MVT</strong></dt><dd>Model-View-Template, Django&#x27;s organization of data, request handling, and presentation.</dd>
 <dt><strong>Model</strong></dt><dd>A Python class describing stored data and its database behavior.</dd>
@@ -168,6 +300,24 @@
 <dt><strong>Migration</strong></dt><dd>A versioned description of changes to the database schema.</dd>
 </dl>
 <h3 id="reference-key-commands">Key commands</h3><dl>
+<dt><code>python -m pip install &quot;Django==2.0.7&quot;</code></dt><dd>Installs the exact Django release required by the course.</dd>
+<dt><code>python -m pip install &quot;pip==24.0&quot;</code></dt><dd>Installs a pip version compatible with the training Python 3.7 runtime.</dd>
+<dt><code>.\Python37-runtime\python.exe -m venv TrainingVids-env</code></dt><dd>Creates the course environment using the explicit Python 3.7.9 runtime.</dd>
+<dt><code>.\TrainingVids-env\Scripts\Activate.ps1</code></dt><dd>Activates the course environment in PowerShell.</dd>
+<dt><code>python -m pip check</code></dt><dd>Checks whether installed package dependency requirements are satisfied.</dd>
+
+<dt><code>py -m pip install Django</code></dt><dd>Installs Django into the Python environment selected by the Windows launcher.</dd>
+<dt><code>py -m virtualenv django-env</code></dt><dd>Creates a named environment using the selected Python interpreter.</dd>
+<dt><code>.\django-env\Scripts\Activate.ps1</code></dt><dd>Activates django-env in PowerShell.</dd>
+<dt><code>python -m pip install Django</code></dt><dd>Installs Django into the interpreter invoked by python, including an activated environment.</dd>
+<dt><code>python -m django --version</code></dt><dd>Displays the installed Django version for that interpreter.</dd>
+<dt><code>python -m django startproject studenttracker .</code></dt><dd>Creates a project package and manage.py in the current directory.</dd>
+<dt><code>python manage.py migrate</code></dt><dd>Applies pending database migrations.</dd>
+<dt><code>python manage.py runserver</code></dt><dd>Starts the local development server.</dd>
+<dt><code>python -m pip freeze &gt; requirements.txt</code></dt><dd>Records installed package specifications in a requirements file.</dd>
+<dt><code>python -m pip install -r requirements.txt</code></dt><dd>Installs packages from a requirements file.</dd>
+<dt><code>deactivate</code></dt><dd>Restores the shell environment from before activation.</dd>
+
 <dt><code>models.Model</code></dt><dd>The base class used to define Django database models.</dd>
 <dt><code>path()</code></dt><dd>Defines a URL pattern using route syntax and optional converters.</dd>
 <dt><code>re_path()</code></dt><dd>Defines a URL pattern using a regular expression.</dd>
